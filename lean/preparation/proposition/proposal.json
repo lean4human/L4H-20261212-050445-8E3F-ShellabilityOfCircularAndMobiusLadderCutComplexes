@@ -1,0 +1,114 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every integer $n\\ge 5$, both seam choices $t\\in\\{0,1\\}$, and every integer $k$ with $3\\le k\\le 2n-5$, is the cut complex $\\Delta_k(G_n^t)$ shellable?",
+      "id": "parameter-range",
+      "lean_fragment": "  ∀ (n : ℕ) (twisted : Bool) (k : ℕ),\n    5 ≤ n → 3 ≤ k → k ≤ 2 * n - 5 →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The vertex set of $G_n^t$ is $V=(\\mathbb{Z}/n\\mathbb{Z})\\times\\{0,1\\}$.",
+      "id": "ladder-vertices",
+      "lean_fragment": "    let Vertex := Fin n × Bool\n    let forwardEdge (u v : Vertex) : Prop :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Its edges are the rungs $\\{(i,0),(i,1)\\}$ in every column, the rails $\\{(i,\\varepsilon),(i+1,\\varepsilon)\\}$ for $0\\le i\\le n-2$",
+      "id": "rungs-and-rails",
+      "lean_fragment": "    let forwardEdge (u v : Vertex) : Prop :=\n      (u.1 = v.1 ∧ u.2 ≠ v.2) ∨\n      (u.1.val + 1 = v.1.val ∧ u.2 = v.2) ∨",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the seam edges $\\{(n-1,\\varepsilon),(0,(\\varepsilon+t)\\bmod 2)\\}$, with $\\varepsilon\\in\\{0,1\\}$. The choice $t=0$ gives the circular ladder $CL_n$, and $t=1$ gives the Möbius ladder $M_{2n}$.",
+      "id": "seams-and-adjacency",
+      "lean_fragment": "      (u.1.val + 1 = n ∧ v.1.val = 0 ∧ v.2 = (if twisted then !u.2 else u.2))\n    let ladder : SimpleGraph Vertex :=\n      { Adj := fun u v => u ≠ v ∧ (forwardEdge u v ∨ forwardEdge v u)\n        symm := ⟨by\n          intro u v adjacent\n          exact ⟨Ne.symm adjacent.1, adjacent.2.elim Or.inr Or.inl⟩⟩\n        loopless := ⟨by\n          intro u adjacent\n          exact adjacent.1 rfl⟩ }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The facets of $\\Delta_k(G_n^t)$ are the sets $V\\setminus S$ for all $k$-element vertex sets $S$ whose induced subgraph $G_n^t[S]$ is disconnected. All facets have $2n-k$ vertices.",
+      "id": "disconnected-set-facets",
+      "lean_fragment": "    let Facet := { F : Finset Vertex //\n      let remaining := (Finset.univ : Finset Vertex) \\ F\n      remaining.card = k ∧ ¬ (ladder.induce (↑remaining : Set Vertex)).Connected }",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a pure complex, shellability means that its facets can be ordered as $F_1,\\ldots,F_m$",
+      "id": "facet-enumeration",
+      "lean_fragment": "    ∃ (m : ℕ) (order : Fin m ≃ Facet),\n      ∀ (i j : Fin m), i < j →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for each $1\\le i<j\\le m$ there is an index $1\\le \\ell<j$ with $F_i\\cap F_j\\subseteq F_\\ell\\cap F_j$ and $|F_j\\setminus F_\\ell|=1$.",
+      "id": "shelling-condition",
+      "lean_fragment": "      ∀ (i j : Fin m), i < j →\n        ∃ l : Fin m, l < j ∧\n          (order i).val ∩ (order j).val ⊆ (order l).val ∩ (order j).val ∧\n          ((order j).val \\ (order l).val).card = 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-8501e9f7b17dabf55eb28eba514f9ae644187c70",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement makes the two seam choices, the full range of cut sizes, and the ordering condition on all facets explicit. It gives a single precise proposition whose proof or refutation would settle the question.",
+      "credit": "Anshu Agarwal, Biplab Basak, Utkarsh Dubey, and Debolina Ghosh posed Question Nine dot Three. They determined the wedge of spheres homotopy type in Theorem One dot One and report independently checked shellings for the five and six column ladders in both families.",
+      "motivation": "The paper determines the homotopy types of these cut complexes. The shellability question asks whether their facets can be attached successively along pure parts of their boundaries of codimension one.",
+      "statement": "For every integer $n\\ge 5$, both seam choices $t\\in\\{0,1\\}$, and every integer $k$ with $3\\le k\\le 2n-5$, is the cut complex $\\Delta_k(G_n^t)$ shellable?",
+      "title": "Shellability of cut complexes of circular and Möbius ladders"
+    },
+    "zh": {
+      "contribution": "形式化陈述明确给出两种接缝、割参数的完整范围以及对全部极大面的壳序条件。证明或否证这一命题即可回答第九点三问。",
+      "credit": "Anshu Agarwal、Biplab Basak、Utkarsh Dubey 和 Debolina Ghosh 提出第九点三问。他们在定理一点一中确定了球面楔和同伦型，并报告了两类梯图在五列和六列时经过独立核验的壳序。",
+      "motivation": "论文确定了这些割复形的同伦型。可壳性问题进一步要求极大面能按一定顺序逐一附加，并且每一步与此前部分的交是余维一的纯子复形。",
+      "statement": "对每个整数 $n\\ge 5$、两种接缝 $t\\in\\{0,1\\}$，以及每个满足 $3\\le k\\le 2n-5$ 的整数 $k$，割复形 $\\Delta_k(G_n^t)$ 是否可壳？",
+      "title": "环形梯图与莫比乌斯梯图割复形的可壳性"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-050445-8E3F-ShellabilityOfCircularAndMobiusLadderCutComplexes",
+  "review_scope": {
+    "boundary_cases": "Five columns are included. The cut size ranges from three through five when there are five columns, and the general upper endpoint leaves facets with five vertices. The first facet has no earlier intersection to check.",
+    "correspondence": {
+      "conclusion": "For every admissible graph and cut size, the target asks for an order of all facets in which each earlier intersection is covered by an earlier witness intersection that omits exactly one vertex of the current facet.",
+      "correspondence": "Finite column indices represent the residue classes and Boolean rows represent zero and one. The facet subtype implements complementation and induced connectivity, and the finite equivalence implements the standard pure shelling order.",
+      "definitions": "The graph has two rows and finitely many columns with rungs, rails, and either a straight or twisted seam. Each facet is the complement of a set of the specified size that induces a disconnected subgraph.",
+      "hypotheses": "There are at least five columns. The cut size ranges inclusively from three through twice the column count minus five. The two Boolean values cover both seams at every size.",
+      "reviewer": "site-review-Onekp04-vVtwXLUrtg_VyU-rMeUCEfmHMZMphhuyp04",
+      "scope": "The target fixes the affirmative proposition for the full independently posed question. The paper reports shellings at five and six columns and proves a homotopy type in the whole range.",
+      "source_statement": "Question Nine dot Three in the first arXiv version asks whether every cut complex in the stated range is shellable for the circular and Möbius ladders defined in the introduction."
+    },
+    "dependencies": "The target uses Mathlib finite sets, finite indices, simple graph induced connectivity, and equivalences. The seam is defined in the target and the paper supplies the graph and facet definitions. The shelling criterion is expanded in the manuscript.",
+    "domains": "Column and cut counts are natural numbers. The positive lower bounds make them equivalent to the bounded integer parameters in the manuscript. Columns are finite indices and rows and seam choices each have two values.",
+    "nonvacuity": "At every admissible size, omit the three neighbors of a chosen vertex and take a set of the required size containing that vertex from the remaining vertices. It contains other vertices and has an isolated vertex, so its complement is a facet.",
+    "preparer": "site-publication-8501e9f7b17dabf55eb28eba514f9ae644187c70",
+    "reviewer": "site-review-Onekp04-vVtwXLUrtg_VyU-rMeUCEfmHMZMphhuyp04",
+    "source_sha256": "44dc437fcccb90e1c1754e30add155649c1c3f025ebe8e91d70460bfc89aca34",
+    "target_digest": "1cd69e43357517a6aab55db0650743b3f1ea7b6942bb71eaccee9093547b21f7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Anshu Agarwal",
+      "Biplab Basak",
+      "Utkarsh Dubey",
+      "Debolina Ghosh"
+    ],
+    "locator": "Question Nine dot Three in the subsection on shellability.",
+    "path": "README.md",
+    "prior_credit": "Agarwal, Basak, Dubey, and Ghosh established the wedge-of-spheres homotopy type in Theorem One dot One and report independently checked shelling orders for five and six columns, for both seam choices and all cut sizes in the question at those sizes, in the paragraph immediately preceding Question Nine dot Three.",
+    "revision": "8501e9f7b17dabf55eb28eba514f9ae644187c70",
+    "sha256": "44dc437fcccb90e1c1754e30add155649c1c3f025ebe8e91d70460bfc89aca34"
+  },
+  "source_digest": "44dc437fcccb90e1c1754e30add155649c1c3f025ebe8e91d70460bfc89aca34",
+  "sources": {
+    "README.md": {
+      "sha256": "44dc437fcccb90e1c1754e30add155649c1c3f025ebe8e91d70460bfc89aca34"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (n : ℕ) (twisted : Bool) (k : ℕ),\n    5 ≤ n → 3 ≤ k → k ≤ 2 * n - 5 →\n    let Vertex := Fin n × Bool\n    let forwardEdge (u v : Vertex) : Prop :=\n      (u.1 = v.1 ∧ u.2 ≠ v.2) ∨\n      (u.1.val + 1 = v.1.val ∧ u.2 = v.2) ∨\n      (u.1.val + 1 = n ∧ v.1.val = 0 ∧ v.2 = (if twisted then !u.2 else u.2))\n    let ladder : SimpleGraph Vertex :=\n      { Adj := fun u v => u ≠ v ∧ (forwardEdge u v ∨ forwardEdge v u)\n        symm := ⟨by\n          intro u v adjacent\n          exact ⟨Ne.symm adjacent.1, adjacent.2.elim Or.inr Or.inl⟩⟩\n        loopless := ⟨by\n          intro u adjacent\n          exact adjacent.1 rfl⟩ }\n    let Facet := { F : Finset Vertex //\n      let remaining := (Finset.univ : Finset Vertex) \\ F\n      remaining.card = k ∧ ¬ (ladder.induce (↑remaining : Set Vertex)).Connected }\n    ∃ (m : ℕ) (order : Fin m ≃ Facet),\n      ∀ (i j : Fin m), i < j →\n        ∃ l : Fin m, l < j ∧\n          (order i).val ∩ (order j).val ⊆ (order l).val ∩ (order j).val ∧\n          ((order j).val \\ (order l).val).card = 1\n",
+    "state": "preparing",
+    "target_digest": "1cd69e43357517a6aab55db0650743b3f1ea7b6942bb71eaccee9093547b21f7"
+  },
+  "target_id": "proposition"
+}
