@@ -24,6 +24,30 @@
           "value": "肯定答案将为所给范围内的每个割复形给出沿余维一面逐一附加极大面的顺序。否定答案则需指出不存在这种顺序的梯图和割参数。"
         }
       },
+      "review": {
+        "boundary_cases": "Five columns are included. The cut size ranges from three through five when there are five columns, and the general upper endpoint leaves facets with five vertices. The first facet has no earlier intersection to check.",
+        "correspondence": {
+          "conclusion": "For every admissible graph and cut size, the target asks for an order of all facets in which each earlier intersection is covered by an earlier witness intersection that omits exactly one vertex of the current facet.",
+          "correspondence": "Finite column indices represent the residue classes and Boolean rows represent zero and one. The facet subtype implements complementation and induced connectivity, and the finite equivalence implements the standard pure shelling order.",
+          "definitions": "The graph has two rows and finitely many columns with rungs, rails, and either a straight or twisted seam. Each facet is the complement of a set of the specified size that induces a disconnected subgraph.",
+          "hypotheses": "There are at least five columns. The cut size ranges inclusively from three through twice the column count minus five. The two Boolean values cover both seams at every size.",
+          "reviewer": "site-review-Onekp04-vVtwXLUrtg_VyU-rMeUCEfmHMZMphhuyp04",
+          "scope": "The target fixes the affirmative proposition for the full independently posed question. The paper reports shellings at five and six columns and proves a homotopy type in the whole range.",
+          "source_statement": "Question Nine dot Three in the first arXiv version asks whether every cut complex in the stated range is shellable for the circular and Möbius ladders defined in the introduction."
+        },
+        "dependencies": "The target uses Mathlib finite sets, finite indices, simple graph induced connectivity, and equivalences. The seam is defined in the target and the paper supplies the graph and facet definitions. The shelling criterion is expanded in the manuscript.",
+        "domains": "Column and cut counts are natural numbers. The positive lower bounds make them equivalent to the bounded integer parameters in the manuscript. Columns are finite indices and rows and seam choices each have two values.",
+        "evidence": {
+          "audit_sha256": "330520d346d7d168e53cc87629fd938263d09a70654ed91024fc98fa240b0d1b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "e382fa98bbc4ea236677cd1675ad1df2829d95770271ed2e00030ae4eac58812"
+        },
+        "nonvacuity": "At every admissible size, omit the three neighbors of a chosen vertex and take a set of the required size containing that vertex from the remaining vertices. It contains other vertices and has an isolated vertex, so its complement is a facet.",
+        "preparer": "site-publication-8501e9f7b17dabf55eb28eba514f9ae644187c70",
+        "reviewer": "site-review-Onekp04-vVtwXLUrtg_VyU-rMeUCEfmHMZMphhuyp04",
+        "source_sha256": "44dc437fcccb90e1c1754e30add155649c1c3f025ebe8e91d70460bfc89aca34",
+        "target_digest": "1cd69e43357517a6aab55db0650743b3f1ea7b6942bb71eaccee9093547b21f7"
+      },
       "source": {
         "authors": [
           "Anshu Agarwal",
@@ -37,7 +61,7 @@
         "revision": "8501e9f7b17dabf55eb28eba514f9ae644187c70",
         "sha256": "44dc437fcccb90e1c1754e30add155649c1c3f025ebe8e91d70460bfc89aca34"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1cd69e43357517a6aab55db0650743b3f1ea7b6942bb71eaccee9093547b21f7"
     }
   }
