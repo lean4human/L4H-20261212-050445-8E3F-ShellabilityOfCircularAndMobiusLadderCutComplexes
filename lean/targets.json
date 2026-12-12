@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-050445-8E3F-ShellabilityOfCircularAndMobiusLadderCutComplexes",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every integer $n\\ge 5$, both seam choices $t\\in\\{0,1\\}$, and every integer $k$ with $3\\le k\\le 2n-5$, is the cut complex $\\Delta_k(G_n^t)$ shellable?",
+          "title": "Shellability of cut complexes of circular and Möbius ladders",
+          "value": "A positive answer would yield an ordering of the facets of every cut complex in the stated range by codimension-one attachments. A negative answer would identify a ladder and cut size for which no such ordering exists."
+        },
+        "zh": {
+          "statement": "对每个整数 $n\\ge 5$、两种接缝 $t\\in\\{0,1\\}$，以及每个满足 $3\\le k\\le 2n-5$ 的整数 $k$，割复形 $\\Delta_k(G_n^t)$ 是否可壳？",
+          "title": "环形梯图与莫比乌斯梯图割复形的可壳性",
+          "value": "肯定答案将为所给范围内的每个割复形给出沿余维一面逐一附加极大面的顺序。否定答案则需指出不存在这种顺序的梯图和割参数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Anshu Agarwal",
+          "Biplab Basak",
+          "Utkarsh Dubey",
+          "Debolina Ghosh"
+        ],
+        "locator": "Question Nine dot Three in the subsection on shellability.",
+        "path": "README.md",
+        "prior_credit": "Agarwal, Basak, Dubey, and Ghosh established the wedge-of-spheres homotopy type in Theorem One dot One and report independently checked shelling orders for five and six columns, for both seam choices and all cut sizes in the question at those sizes, in the paragraph immediately preceding Question Nine dot Three.",
+        "revision": "8501e9f7b17dabf55eb28eba514f9ae644187c70",
+        "sha256": "44dc437fcccb90e1c1754e30add155649c1c3f025ebe8e91d70460bfc89aca34"
+      },
+      "state": "preparing",
+      "target_digest": "1cd69e43357517a6aab55db0650743b3f1ea7b6942bb71eaccee9093547b21f7"
+    }
+  }
 }
