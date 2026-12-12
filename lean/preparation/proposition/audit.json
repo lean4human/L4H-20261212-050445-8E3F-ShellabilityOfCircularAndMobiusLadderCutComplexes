@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "At five columns the cut sizes are three through five. For any allowed column count, both endpoints and both seam choices are included.",
+      "clause": "parameter-range",
+      "conclusion": "Every admissible choice must admit a shelling. The existential order is inside the universal quantifiers and may depend on all three parameters.",
+      "definitions": "The Boolean seam parameter represents zero and one, which are the two cases of the graph family defined in the introduction.",
+      "dependencies": "The claim takes the graph definition from the introduction and the exact question and two seam choices from the shellability subsection.",
+      "hypotheses": "The three hypotheses express the same inclusive bounds as the source. Natural subtraction in the upper bound is ordinary subtraction at these column counts.",
+      "nonvacuity": "The minimum column count and minimum cut size form an admissible pair for each seam. For every admissible pair an isolated vertex can be obtained by excluding three neighbors.",
+      "quantifiers": "The outer universal quantifiers range over every column count, every seam choice, and every cut size. The hypotheses restrict only the two integer counts.",
+      "scope_and_credit": "The four paper authors posed the general question. Their finite shelling checks and their wedge of spheres theorem have the respective scopes stated in the source.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Column zero and the final column are present and distinct. Both rows occur in each of these columns at the lower bound of five.",
+      "clause": "ladder-vertices",
+      "conclusion": "The correspondence of vertex labels gives exactly two vertices per column and identifies the vertex set used in the adjacency and facet clauses.",
+      "definitions": "The representative of a residue class between zero and the column count minus one is its finite index. Boolean false and true label row zero and row one.",
+      "dependencies": "The source vertex convention is stated at the start of the main results. The Lean type uses only finite indices and the Boolean type.",
+      "hypotheses": "The lower bound of five ensures that the residue classes and the ordered representatives give the intended positive number of columns.",
+      "nonvacuity": "The vertex type has twice the column count in vertices, so it is inhabited and has at least ten vertices throughout the question.",
+      "quantifiers": "For each universal choice of column count, the vertex type contains every finite column index paired with each of the two Boolean rows.",
+      "scope_and_credit": "This clause formalizes the vertex convention of Agarwal, Basak, Dubey, and Ghosh for both ladders in their Question Nine dot Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The forward rail beginning at the penultimate column ends at the final column. The transition from the last column to the first is supplied by the seam branch.",
+      "clause": "rungs-and-rails",
+      "conclusion": "These branches yield exactly the rungs and the nonseam rails, and the graph adjacency clause takes both orientations of each such edge.",
+      "definitions": "The first branch pairs unequal rows in a common column. The second branch pairs equal rows in successive columns through their natural representatives.",
+      "dependencies": "This construction uses the graph definition in Section One dot One and the adjacency symmetrization in the frozen target.",
+      "hypotheses": "The finite bound on the second vertex implies that the first vertex of a forward rail is at most the column count minus two.",
+      "nonvacuity": "The graph has a rung at every column and two rails between each pair of consecutive columns in the linear representative interval.",
+      "quantifiers": "The edge predicate applies to arbitrary vertices. Every column gives a rung and every admissible starting column gives a rail in each row.",
+      "scope_and_credit": "The two kinds of edges are the rungs and rails of the original authors in both of the ladder families covered by the question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The seam joins final column to initial column with both row labels counted. In the twisted case the two edges cross by exchanging the rows.",
+      "clause": "seams-and-adjacency",
+      "conclusion": "False gives the circular ladder and true gives the Möbius ladder. Taking either orientation and requiring distinct endpoints produces simple undirected adjacency.",
+      "definitions": "The seam branch recognizes final and initial columns. Boolean negation exchanges the two rows just as addition by one modulo two does.",
+      "dependencies": "The graph construction follows the introduction. The symmetry and looplessness certificates use the adjacency definition and the endpoint inequality.",
+      "hypotheses": "The column lower bound keeps the two seam columns distinct and separates the seam from the adjacent columns in the ordinary rail branch.",
+      "nonvacuity": "The two distinct rows yield two seam edges at every admissible column count. No loop can arise because their endpoints occupy distinct columns.",
+      "quantifiers": "For each value of the universal seam parameter and each row at the final column, the predicate specifies one endpoint at the first column.",
+      "scope_and_credit": "The graph names and their seam conventions are those of the source. The question ranges over both families with every permitted number of columns.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The upper cut size leaves facets of size five, and the lower cut size leaves facets of size twice the column count minus three.",
+      "clause": "disconnected-set-facets",
+      "conclusion": "The inferred facet size is twice the column count minus the cut size. All these sets have the same size, so they are the facets of the pure complex they generate.",
+      "definitions": "Taking the complement in the universal finite set is involutive. The induced graph is the restriction of ladder adjacency to vertices in the remaining set.",
+      "dependencies": "The introduction defines cut complex facets by disconnected induced subgraphs. The preliminary graph conventions identify the same induced subgraph and the target uses Mathlib connectivity on it.",
+      "hypotheses": "The remaining set has exactly the cut size, which is at least three. The source convention for connectivity of an empty vertex set has no effect here.",
+      "nonvacuity": "Choose a vertex and avoid its three neighbors. At least twice the column count minus three vertices are available, so a set of the required size can contain the chosen vertex as an isolated vertex.",
+      "quantifiers": "Each finite set of vertices is a facet exactly when its complement meets the prescribed size and disconnectedness tests. Every eligible complement is included.",
+      "scope_and_credit": "This is the cut complex used in the source question and attributed in the introduction to Bayer and coauthors. The paper asks about shellability of this complex on its two ladder families.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The first facet has no earlier index. A single-facet complex has an ordering and its pair condition is vacuous, as in the standard definition.",
+      "clause": "facet-enumeration",
+      "conclusion": "An equivalence gives an exhaustive ordering as required for shellability, which is then constrained by the condition on intersections.",
+      "definitions": "The equivalence lists each facet exactly once. Increasing finite indices are the order of this list, with indices shifted down by one from the manuscript.",
+      "dependencies": "The pure shelling criterion in the manuscript is expressed using an equivalence with the ordered finite index type and the facet subtype.",
+      "hypotheses": "The facet family is finite because it is drawn from finite subsets of a finite vertex set. Purity follows from their common cardinality.",
+      "nonvacuity": "For every admissible triple a disconnected induced set exists by isolating a vertex, so the actual facet enumeration has positive length.",
+      "quantifiers": "For each admissible parameter triple the conclusion existentially chooses a length and an equivalence between the ordered index type and the entire facet type.",
+      "scope_and_credit": "The existence of a facet order is the affirmative direction of the source question. This clause sets up the order without asserting a proof exists.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is no condition on the first facet. For other facets the witness can be the earlier index itself when that intersection already omits exactly one vertex.",
+      "clause": "shelling-condition",
+      "conclusion": "Every earlier intersection lies in a ridge supplied by a witness. Conversely a pure intersection along ridges places each earlier intersection in such a ridge, which is contributed by an earlier facet.",
+      "definitions": "The intersection with a witness facet contains the earlier intersection. The set difference from the current facet to the witness has cardinality one.",
+      "dependencies": "Finite-set intersection, inclusion, difference, and cardinality give the precise pure shelling condition in the frozen manuscript.",
+      "hypotheses": "The facet ordering is a bijection and all facets have equal size. Intersections of distinct facets are proper faces of the current facet.",
+      "nonvacuity": "The condition after the first facet imposes an actual restriction on each earlier intersection. For an existing later facet, the first index is one of the required earlier indices.",
+      "quantifiers": "For every earlier index and current index the target requires some witness index strictly earlier than the current one. The witness may depend on both indices.",
+      "scope_and_credit": "The condition addresses shellability in the authors’ Question Nine dot Three for the entire given range. The homotopy-type theorem and the reported finite checks have different conclusions or scope.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "e382fa98bbc4ea236677cd1675ad1df2829d95770271ed2e00030ae4eac58812",
+  "repository": "lean4human/L4H-20261212-050445-8E3F-ShellabilityOfCircularAndMobiusLadderCutComplexes",
+  "reviewer_operation": "site-review-Onekp04-vVtwXLUrtg_VyU-rMeUCEfmHMZMphhuyp04",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The exact question in the shellability subsection of the first arXiv version specifies the entire inclusive parameter range. The introductory graph and facet definitions supply both seams, all three edge types, and all complements of disconnected induced sets. The manuscript expands the standard shelling condition for the resulting pure complex, which the target states as an exhaustive facet ordering and the earlier-intersection test. The nearby finite checks and the homotopy-type theorem are background to the open shellability question.",
+  "source_digest": "44dc437fcccb90e1c1754e30add155649c1c3f025ebe8e91d70460bfc89aca34",
+  "target_id": "proposition"
+}
